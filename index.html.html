@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRoute NL — Dominion Logistics Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#16A97C;--gd:#0E8A63;--gl:#A7F3D9;--gf:rgba(22,169,124,.1);--gf2:rgba(22,169,124,.05);
+  --bg:#F7F8F6;--bg2:#FFFFFF;--bg3:#F0F2EE;--bg4:#E8EBE4;
+  --bdr:#E2E5DE;--bdr2:#CDD1C7;
+  --ink:#1A1D18;--ink2:#454840;--ink3:#7B7E74;--ink4:#A8AB9F;
+  --re:#E5484D;--am:#F59E0B;--bl:#3B82F6;--pu:#8B5CF6;
+  --rf:rgba(229,72,77,.1);--af:rgba(245,158,11,.1);--bf:rgba(59,130,246,.1);--pf:rgba(139,92,246,.1);
+  --sd:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --sdm:0 4px 16px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+  --sdl:0 12px 40px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(2.2)}}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg3)}::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
+
+.screen{display:none}
+.screen.on{display:block;animation:fadein .25s ease}
+
+/* LANDING */
+.land{min-height:100vh;background:linear-gradient(150deg,#0C150B 0%,#172614 55%,#0C150B 100%);display:flex;flex-direction:column;}
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06);}
+.land-logo{display:flex;align-items:center;gap:.55rem;}
+.logo-box{width:34px;height:34px;background:var(--g);border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.logo-box svg{width:20px;height:20px;fill:white;}
+.logo-txt{font-size:1.15rem;font-weight:800;letter-spacing:-.03em;color:#fff;}
+.logo-txt b{color:var(--g);}
+.logo-tag{font-size:.58rem;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace;display:block;margin-top:-1px;}
+.live-badge{display:flex;align-items:center;gap:.38rem;font-size:.65rem;font-weight:600;color:var(--g);padding:.28rem .75rem;background:rgba(22,169,124,.1);border:1px solid rgba(22,169,124,.2);border-radius:20px;font-family:'JetBrains Mono',monospace;}
+.ldot{width:5px;height:5px;background:var(--g);border-radius:50%;animation:pulse 2s infinite;}
+.land-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;}
+.land-eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-bottom:1rem;font-family:'JetBrains Mono',monospace;text-align:center;}
+.land-h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:.95;letter-spacing:-.04em;color:#fff;text-align:center;margin-bottom:.85rem;}
+.land-h1 em{color:var(--g);font-style:normal;display:block;}
+.land-sub{font-size:.95rem;color:rgba(255,255,255,.45);text-align:center;max-width:520px;line-height:1.7;margin-bottom:3rem;font-weight:300;}
+.login-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:760px;width:100%;margin-bottom:2rem;}
+.login-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:2rem 1.75rem;cursor:pointer;transition:all .2s;text-align:center;}
+.login-card:hover{background:rgba(255,255,255,.07);border-color:rgba(22,169,124,.3);transform:translateY(-2px);}
+.login-card.featured{border-color:rgba(22,169,124,.25);background:rgba(22,169,124,.06);}
+.lc-icon{font-size:2.5rem;margin-bottom:.85rem;}
+.lc-title{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.35rem;}
+.lc-who{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:.85rem;line-height:1.5;}
+.lc-features{display:flex;flex-direction:column;gap:.32rem;margin-bottom:1.25rem;}
+.lc-feat{display:flex;align-items:center;gap:.45rem;font-size:.72rem;color:rgba(255,255,255,.5);text-align:left;}
+.lc-feat::before{content:'✓';color:var(--g);font-weight:700;flex-shrink:0;}
+.lc-btn{width:100%;padding:.65rem;border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .15s;}
+.lc-btn-g{background:var(--g);color:#fff;}
+.lc-btn-g:hover{background:var(--gd);}
+.lc-btn-o{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);}
+.lc-btn-o:hover{background:rgba(255,255,255,.14);}
+.land-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;}
+.ls{text-align:center;}
+.ls-v{font-size:1.5rem;font-weight:800;color:var(--g);font-family:'JetBrains Mono',monospace;}
+.ls-l{font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.08em;}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.75rem;background:var(--bg2);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:50;box-shadow:var(--sd);}
+.tb-logo{display:flex;align-items:center;gap:.5rem;cursor:pointer;}
+.tb-lbox{width:30px;height:30px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.tb-lbox svg{width:17px;height:17px;fill:white;}
+.tb-ltxt{font-size:1rem;font-weight:800;letter-spacing:-.03em;}
+.tb-ltxt b{color:var(--g);}
+.tb-ltag{font-size:.55rem;color:var(--ink3);font-family:'JetBrains Mono',monospace;display:block;margin-top:-1px;}
+.tb-tabs{display:flex;gap:.1rem;}
+.tab{background:none;border:none;color:var(--ink3);font-size:.75rem;font-weight:600;padding:.38rem .82rem;border-radius:6px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:.3rem;}
+.tab:hover{color:var(--ink);background:var(--bg3);}
+.tab.on{color:var(--g);background:var(--gf);}
+.tb-right{display:flex;align-items:center;gap:.55rem;}
+.user-pill{display:flex;align-items:center;gap:.45rem;padding:.32rem .75rem;background:var(--bg3);border:1px solid var(--bdr);border-radius:20px;font-size:.7rem;font-weight:600;color:var(--ink2);}
+.user-avatar{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff;flex-shrink:0;}
+.signout-btn{background:none;border:none;color:var(--ink3);font-size:.72rem;font-weight:600;cursor:pointer;padding:.32rem .65rem;border-radius:6px;}
+.signout-btn:hover{background:var(--bg3);color:var(--re);}
+
+/* SHARED */
+.wrap{max-width:1140px;margin:0 auto;padding:1.5rem 1.75rem;}
+.page{display:none;}
+.page.on{display:block;animation:fadein .22s ease;}
+.card{background:var(--bg2);border:1px solid var(--bdr);border-radius:13px;box-shadow:var(--sd);}
+.card-p{padding:1.1rem 1.25rem;}
+.phdr{margin-bottom:1.1rem;}
+.ptag{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);font-family:'JetBrains Mono',monospace;margin-bottom:.25rem;}
+.pttl{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;}
+.psub{font-size:.78rem;color:var(--ink3);margin-top:.18rem;}
+.sttl{font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid var(--bdr);}
+.badge{display:inline-flex;align-items:center;gap:.28rem;font-size:.58rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;}
+.bg{background:var(--gf);color:var(--g);}
+.ba{background:var(--af);color:var(--am);}
+.br{background:var(--rf);color:var(--re);}
+.bb{background:var(--bf);color:var(--bl);}
+.bp{background:var(--pf);color:var(--pu);}
+.btn{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.75rem;padding:.4rem .95rem;border-radius:7px;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:.3rem;}
+.btn-g{background:var(--g);color:#fff;}.btn-g:hover{background:var(--gd);}
+.btn-o{background:transparent;color:var(--ink2);border:1px solid var(--bdr2);}.btn-o:hover{border-color:var(--ink3);}
+.btn-r{background:var(--rf);color:var(--re);}
+.btn-lg{padding:.62rem 1.4rem;font-size:.84rem;border-radius:8px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;}
+.fl{display:block;font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:.28rem;font-family:'JetBrains Mono',monospace;}
+.fi,.fsel{width:100%;background:var(--bg);border:1px solid var(--bdr);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:.83rem;padding:.55rem .82rem;border-radius:7px;outline:none;transition:all .15s;}
+.fi:focus,.fsel:focus{border-color:rgba(22,169,124,.5);box-shadow:0 0 0 3px rgba(22,169,124,.07);}
+.fsel option{background:var(--bg2);}
+.fg{margin-bottom:.7rem;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.1rem;}
+.kpi{background:var(--bg2);border:1px solid var(--bdr);border-radius:11px;padding:.9rem 1rem;box-shadow:var(--sd);}
+.kpi-v{font-size:1.7rem;font-weight:800;line-height:1;margin-bottom:.15rem;}
+.kpi-l{font-size:.6rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;font-family:'JetBrains Mono',monospace;}
+.trow{display:flex;gap:.4rem;}
+.tbtn{flex:1;padding:.48rem;background:var(--bg3);border:1px solid var(--bdr);border-radius:7px;font-size:.73rem;font-weight:600;color:var(--ink3);cursor:pointer;text-align:center;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.tbtn:hover{border-color:var(--bdr2);}
+.tbtn.on{background:var(--gf);border-color:rgba(22,169,124,.4);color:var(--g);}
+.tbtn.on-r{background:var(--rf);border-color:rgba(229,72,77,.35);color:var(--re);}
+.tbtn.on-a{background:var(--af);border-color:rgba(245,158,11,.35);color:var(--am);}
+.slider{width:100%;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:var(--bg3);outline:none;}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:var(--g);cursor:pointer;box-shadow:0 1px 4px rgba(22,169,124,.4);}
+.preview-box{background:var(--bg);border:1px solid var(--bdr);border-radius:9px;overflow:hidden;}
+.pbox-row{display:flex;justify-content:space-between;align-items:center;padding:.36rem .85rem;border-bottom:1px solid var(--bdr);font-size:.76rem;}
+.pbox-row:last-child{border-bottom:none;background:var(--gf);padding:.44rem .85rem;}
+.pbox-lbl{color:var(--ink3);}
+.pbox-val{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;}
+.pbox-row:last-child .pbox-lbl{color:var(--g);font-weight:600;}
+.pbox-row:last-child .pbox-val{color:var(--g);font-size:.88rem;font-weight:700;}
+.ditem{display:flex;align-items:center;gap:.7rem;padding:.62rem .85rem;border:1px solid var(--bdr);border-radius:9px;background:var(--bg);cursor:pointer;transition:all .15s;margin-bottom:.42rem;}
+.ditem:hover{border-color:rgba(22,169,124,.35);}
+.ditem-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.ditem-name{font-size:.8rem;font-weight:700;}
+.ditem-meta{font-size:.67rem;color:var(--ink3);margin-top:1px;}
+.ditem-right{margin-left:auto;text-align:right;}
+.ditem-qty{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;}
+.urgdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.rec{border:1px solid var(--bdr);border-radius:10px;padding:.82rem 1rem;background:var(--bg);margin-bottom:.5rem;position:relative;overflow:hidden;}
+.rec.best{border-color:rgba(22,169,124,.35);background:var(--gf2);}
+.rec::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.rec.cg::before{background:var(--g);}
+.rec.ca::before{background:var(--am);}
+.rec.cr::before{background:var(--re);}
+.rec-head{display:flex;align-items:center;gap:.45rem;margin-bottom:.3rem;}
+.rec-ico{font-size:.95rem;}
+.rec-title{font-size:.78rem;font-weight:700;}
+.rec-body{font-size:.7rem;color:var(--ink2);line-height:1.5;}
+.rec-save{display:inline-flex;align-items:center;gap:.28rem;font-size:.65rem;font-weight:700;color:var(--g);background:var(--gf);padding:2px 7px;border-radius:4px;margin-top:.35rem;font-family:'JetBrains Mono',monospace;}
+.ai-label{display:inline-flex;align-items:center;gap:.25rem;font-size:.58rem;font-weight:700;color:var(--pu);background:var(--pf);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.truck-order{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;box-shadow:var(--sd);margin-bottom:.65rem;}
+.to-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;border-bottom:1px solid var(--bdr);cursor:pointer;}
+.to-head:hover{background:var(--bg);}
+.to-name{font-size:.88rem;font-weight:700;}
+.to-meta{font-size:.68rem;color:var(--ink3);margin-top:.12rem;}
+.to-body{padding:.85rem 1.1rem;}
+.cap-bar{height:7px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:.3rem 0 .2rem;}
+.cap-fill{height:100%;border-radius:4px;transition:width .5s;}
+.cap-labels{display:flex;justify-content:space-between;font-size:.62rem;color:var(--ink3);font-family:'JetBrains Mono',monospace;}
+.dest-tags{display:flex;gap:.38rem;flex-wrap:wrap;margin:.6rem 0;}
+.dtag{font-size:.68rem;font-weight:600;padding:3px 9px;background:var(--bg3);border:1px solid var(--bdr);border-radius:20px;color:var(--ink2);display:flex;align-items:center;gap:.3rem;}
+.dtag.active{background:var(--gf);border-color:rgba(22,169,124,.3);color:var(--g);}
+.split-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0;}
+.split-item{text-align:center;background:var(--bg);border:1px solid var(--bdr);border-radius:7px;padding:.5rem .35rem;}
+.split-v{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:600;color:var(--g);}
+.split-l{font-size:.58rem;color:var(--ink4);text-transform:uppercase;letter-spacing:.06em;margin-top:1px;}
+.order-btn{width:100%;background:var(--g);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.8rem;padding:.58rem;border:none;border-radius:7px;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:.38rem;}
+.order-btn:hover{background:var(--gd);}
+.conf-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:5px;margin-left:.5rem;font-family:'JetBrains Mono',monospace;}
+.conf-g{background:var(--gf);color:var(--g);}
+.conf-r{background:var(--rf);color:var(--re);}
+.map-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:13px;overflow:hidden;box-shadow:var(--sd);}
+.map-tb{display:flex;align-items:center;gap:.45rem;padding:.65rem 1rem;border-bottom:1px solid var(--bdr);}
+.mbtn{font-size:.7rem;font-weight:600;padding:.3rem .72rem;border-radius:6px;cursor:pointer;border:1px solid var(--bdr);background:var(--bg3);color:var(--ink3);transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.mbtn:hover,.mbtn.on{background:var(--gf);border-color:rgba(22,169,124,.35);color:var(--g);}
+.map-tip{position:absolute;background:var(--bg2);border:1px solid var(--bdr);border-radius:9px;padding:.65rem .85rem;box-shadow:var(--sdm);font-size:.73rem;pointer-events:none;display:none;min-width:170px;z-index:20;}
+.mt-title{font-weight:700;color:var(--ink);margin-bottom:.3rem;}
+.mt-row{display:flex;justify-content:space-between;gap:.65rem;margin-bottom:.16rem;font-size:.7rem;}
+.mt-lbl{color:var(--ink3);}
+.mt-val{font-family:'JetBrains Mono',monospace;font-weight:500;}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1rem;}
+.metric{background:var(--bg2);border:1px solid var(--bdr);border-radius:11px;padding:.9rem 1rem;box-shadow:var(--sd);text-align:center;}
+.metric-ico{font-size:1.3rem;margin-bottom:.3rem;}
+.metric-v{font-size:1.45rem;font-weight:800;color:var(--g);line-height:1;margin-bottom:.13rem;}
+.metric-l{font-size:.6rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;}
+.chart-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:13px;padding:1rem 1.25rem;box-shadow:var(--sd);}
+.chart-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.85rem;}
+.chart-ttl{font-size:.85rem;font-weight:700;}
+.chart-big{font-size:1.7rem;font-weight:800;color:var(--g);}
+.chart-d{font-size:.68rem;font-weight:600;color:var(--g);}
+.bar-chart{display:flex;flex-direction:column;gap:.5rem;}
+.bc-row{display:flex;align-items:center;gap:.6rem;}
+.bc-lbl{font-size:.7rem;color:var(--ink2);width:100px;flex-shrink:0;font-weight:500;}
+.bc-track{flex:1;height:20px;background:var(--bg3);border-radius:4px;overflow:hidden;}
+.bc-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:.4rem;transition:width .8s ease;}
+.bc-lbl2{font-size:.6rem;font-weight:700;color:#fff;font-family:'JetBrains Mono',monospace;}
+.donut-wrap{display:flex;align-items:center;gap:1.1rem;}
+.dl-list{display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.dl-item{display:flex;align-items:center;gap:.45rem;font-size:.72rem;}
+.dl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dl-lbl{flex:1;color:var(--ink2);}
+.dl-val{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.7rem;}
+.wx-item{display:flex;align-items:center;gap:.6rem;padding:.58rem .82rem;border-radius:8px;border:1px solid var(--bdr);margin-bottom:.42rem;}
+.wx-item.alert{background:var(--rf);border-color:rgba(229,72,77,.22);}
+.wx-item.warn{background:var(--af);border-color:rgba(245,158,11,.22);}
+.wx-item.ok{background:var(--gf2);border-color:rgba(22,169,124,.18);}
+.wx-ico{font-size:1rem;flex-shrink:0;}
+.wx-title{font-size:.76rem;font-weight:700;}
+.wx-sub{font-size:.65rem;color:var(--ink3);margin-top:1px;}
+.wx-action{margin-left:auto;flex-shrink:0;}
+.notif-bubble{width:16px;height:16px;background:var(--re);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:#fff;margin-left:.25rem;}
+
+/* Product code autocomplete */
+.autocomplete-wrap{position:relative;}
+.autocomplete-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--bg2);border:1px solid rgba(22,169,124,.4);border-radius:7px;z-index:100;box-shadow:var(--sdm);margin-top:2px;overflow:hidden;display:none;}
+.autocomplete-item{padding:.48rem .82rem;font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.5rem;}
+.autocomplete-item:hover{background:var(--gf);}
+.ac-code{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--g);font-weight:600;min-width:36px;}
+.ac-name{font-weight:600;}
+.ac-cat{font-size:.67rem;color:var(--ink3);}
+
+/* Multi-select checkboxes */
+.multi-check{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem;}
+.mcheck{display:flex;align-items:center;gap:.32rem;padding:.32rem .65rem;border:1px solid var(--bdr);border-radius:6px;background:var(--bg3);cursor:pointer;font-size:.73rem;font-weight:600;color:var(--ink3);transition:all .15s;user-select:none;}
+.mcheck.on{background:var(--gf);border-color:rgba(22,169,124,.4);color:var(--g);}
+.mcheck input{display:none;}
+
+/* Tracking */
+.track-step{display:flex;align-items:flex-start;gap:.75rem;padding:.6rem 0;}
+.track-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;border:2px solid var(--bdr);}
+.track-icon.done{background:var(--g);border-color:var(--g);color:#fff;}
+.track-icon.active{background:var(--am);border-color:var(--am);color:#fff;animation:pulse 2s infinite;}
+.track-icon.pending{background:var(--bg3);color:var(--ink4);}
+.track-connector{width:2px;height:20px;background:var(--bdr);margin-left:13px;}
+.track-connector.done{background:var(--g);}
+
+/* Order inbox */
+.order-inbox-item{border:1px solid var(--bdr);border-radius:9px;padding:.75rem 1rem;background:var(--bg);margin-bottom:.45rem;cursor:pointer;transition:all .15s;}
+.order-inbox-item:hover{border-color:rgba(22,169,124,.35);}
+.order-inbox-item.selected{border-color:var(--g);background:var(--gf2);}
+.oi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem;}
+.oi-name{font-size:.8rem;font-weight:700;}
+.oi-meta{font-size:.67rem;color:var(--ink3);}
+
+/* Customer service float */
+.cs-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;}
+.cs-btn{width:46px;height:46px;background:var(--g);border-radius:50%;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(22,169,124,.4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .2s;}
+.cs-btn:hover{background:var(--gd);transform:scale(1.08);}
+.cs-panel{display:none;position:absolute;bottom:56px;right:0;width:300px;background:var(--bg2);border:1px solid var(--bdr);border-radius:14px;box-shadow:var(--sdl);overflow:hidden;}
+.cs-panel.open{display:block;animation:fadein .2s ease;}
+.cs-header{background:var(--g);padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;}
+.cs-title{font-size:.85rem;font-weight:700;color:#fff;}
+.cs-close{background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:1rem;padding:.1rem .3rem;}
+.cs-body{padding:.85rem;}
+.cs-msgs{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem;max-height:180px;overflow-y:auto;}
+.cs-msg{padding:.5rem .75rem;border-radius:9px;font-size:.74rem;line-height:1.5;}
+.cs-msg.agent{background:var(--bg3);color:var(--ink2);}
+.cs-msg.user{background:var(--gf);color:var(--g);text-align:right;align-self:flex-end;}
+.cs-input-row{display:flex;gap:.4rem;}
+.cs-inp{flex:1;background:var(--bg);border:1px solid var(--bdr);border-radius:7px;padding:.42rem .7rem;font-size:.78rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;}
+.cs-inp:focus{border-color:rgba(22,169,124,.5);}
+.cs-send{background:var(--g);color:#fff;border:none;border-radius:7px;padding:.42rem .75rem;font-size:.75rem;font-weight:700;cursor:pointer;}
+
+/* Order dispatch central banner */
+.dispatch-banner{background:linear-gradient(135deg,var(--gf2),rgba(59,130,246,.04));border:1px solid rgba(22,169,124,.25);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
+.db-left{display:flex;align-items:center;gap:.75rem;}
+.db-icon{font-size:1.5rem;}
+.db-title{font-size:.95rem;font-weight:800;letter-spacing:-.01em;}
+.db-sub{font-size:.7rem;color:var(--ink3);margin-top:.1rem;}
+.db-actions{display:flex;gap:.5rem;}
+
+/* Modal / Success */
+#modal_wrap{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,29,24,.55);z-index:9999;overflow-y:auto;backdrop-filter:blur(4px);}
+#modal_inner{min-height:100%;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal{background:var(--bg2);border:1px solid var(--bdr);border-radius:16px;padding:1.75rem;width:100%;max-width:480px;box-shadow:var(--sdl);}
+.modal-ttl{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.18rem;}
+.modal-sub{font-size:.7rem;color:var(--ink3);margin-bottom:1.25rem;font-family:'JetBrains Mono',monospace;}
+.mfl{display:block;font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-bottom:.28rem;font-family:'JetBrains Mono',monospace;}
+.mfi,.mfsel{width:100%;background:var(--bg);border:1px solid var(--bdr);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-size:.83rem;padding:.57rem .82rem;border-radius:8px;outline:none;transition:all .15s;margin-bottom:.72rem;}
+.mfi:focus,.mfsel:focus{border-color:rgba(22,169,124,.5);}
+.mbtns{display:flex;gap:.6rem;margin-top:1.1rem;}
+.m-cancel{flex:1;background:var(--bg3);color:var(--ink2);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.8rem;padding:.62rem;border:1px solid var(--bdr);border-radius:8px;cursor:pointer;}
+.m-confirm{flex:2;background:var(--g);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.8rem;padding:.62rem;border:none;border-radius:8px;cursor:pointer;}
+.m-confirm:hover{background:var(--gd);}
+#success_wrap{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(26,29,24,.55);z-index:99999;overflow-y:auto;backdrop-filter:blur(4px);}
+#success_inner{min-height:100%;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.sbox{background:var(--bg2);border:1px solid var(--bdr);border-radius:16px;padding:2.25rem;text-align:center;max-width:420px;width:100%;box-shadow:var(--sdl);}
+.s-ico{width:58px;height:58px;background:var(--gf);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .85rem;font-size:1.55rem;}
+.s-ttl{font-size:1.7rem;font-weight:800;color:var(--g);letter-spacing:-.03em;margin-bottom:.3rem;}
+.s-msg{font-size:.78rem;color:var(--ink3);line-height:1.65;margin-bottom:.6rem;}
+.s-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0 1.2rem;}
+.sk{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:.6rem .35rem;}
+.sk-v{font-size:1.1rem;font-weight:800;color:var(--g);font-family:'JetBrains Mono',monospace;}
+.sk-l{font-size:.56rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;}
+.s-close{width:100%;background:var(--g);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.85rem;padding:.7rem;border:none;border-radius:8px;cursor:pointer;}
+.s-close:hover{background:var(--gd);}
+.s-track-link{display:block;margin-top:.55rem;font-size:.75rem;color:var(--g);font-weight:700;cursor:pointer;text-decoration:underline;}
+
+@media(max-width:880px){.login-cards,.two,.three,.four,.kpi-grid,.metric-row{grid-template-columns:1fr 1fr;}.wrap{padding:1.1rem;}.tb-tabs{display:none;}.land-h1{font-size:2rem;}}
+@media(max-width:560px){.login-cards,.kpi-grid,.metric-row{grid-template-columns:1fr;}.land-stats{gap:1.25rem;}}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="sc-land" class="screen on">
+  <div class="land">
+    <div class="land-nav">
+      <div class="land-logo">
+        <div class="logo-box"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div><div class="logo-txt">SmartRoute<b>NL</b></div><div class="logo-tag">Dominion logistics platform</div></div>
+      </div>
+      <div class="live-badge"><span class="ldot"></span>Live · 3 ferries today · PAB on time</div>
+    </div>
+    <div class="land-body">
+      <div class="land-eyebrow">Dominion — Western Newfoundland Supply Chain</div>
+      <h1 class="land-h1">Smarter, Faster,<br><em>Weather-Ready Logistics.</em></h1>
+      <p class="land-sub">Western NL stores send orders directly. St. John's operations team sorts before ordering from the mainland. Goods route directly to your store — bypassing the 1,600km loop forever.</p>
+      <div class="login-cards">
+        <div class="login-card featured" onclick="loginAs('branch')">
+          <div class="lc-icon">🏪</div>
+          <div class="lc-title">Store Manager</div>
+          <div class="lc-who">Corner Brook · Stephenville · Deer Lake<br>Dominion stores — Western NL</div>
+          <div class="lc-features">
+            <div class="lc-feat">Enter product orders with product codes</div>
+            <div class="lc-feat">Choose delivery speed &amp; get estimated arrival</div>
+            <div class="lc-feat">Declare your available storage capacity</div>
+            <div class="lc-feat">Choose truck sharing preference &amp; see pricing</div>
+            <div class="lc-feat">Track your shipment in real time</div>
+          </div>
+          <button class="lc-btn lc-btn-g">Enter as Store Manager →</button>
+        </div>
+        <div class="login-card" onclick="loginAs('hq')">
+          <div class="lc-icon">🏢</div>
+          <div class="lc-title">St. John's Operations</div>
+          <div class="lc-who">Logistics coordinator<br>Procurement &amp; dispatch team</div>
+          <div class="lc-features">
+            <div class="lc-feat">View orders from Western NL Dominion stores</div>
+            <div class="lc-feat">Order from Dominion's mainland distribution</div>
+            <div class="lc-feat">Assign trucks — direct or shared, with pricing</div>
+            <div class="lc-feat">Weather-aware routing &amp; ferry status</div>
+            <div class="lc-feat">Order &amp; dispatch management</div>
+          </div>
+          <button class="lc-btn lc-btn-o">Enter as Operations Coordinator →</button>
+        </div>
+      </div>
+      <div class="land-stats">
+        <div class="ls"><div class="ls-v">847</div><div class="ls-l">Loads matched this month</div></div>
+        <div class="ls"><div class="ls-v">12.4t</div><div class="ls-l">CO2 saved</div></div>
+        <div class="ls"><div class="ls-v">$38K</div><div class="ls-l">Cost savings</div></div>
+        <div class="ls"><div class="ls-v">80km</div><div class="ls-l">vs 1,600km loop</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORE MANAGER PORTAL -->
+<div id="sc-branch" class="screen">
+  <div class="topbar">
+    <div class="tb-logo" onclick="goLand()">
+      <div class="tb-lbox"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div><div class="tb-ltxt">SmartRoute<b>NL</b></div><div class="tb-ltag">store portal</div></div>
+    </div>
+    <div class="tb-tabs">
+      <button class="tab on" id="btab-demand" onclick="bPage('demand')">📦 Place Order</button>
+      <button class="tab" id="btab-track" onclick="bPage('track')">🚛 Track Shipment</button>
+      <button class="tab" id="btab-history" onclick="bPage('history')">📋 History</button>
+    </div>
+    <div class="tb-right">
+      <div class="user-pill"><div class="user-avatar" style="background:#16A97C;">🏪</div><span id="branch-name-pill">Corner Brook — Dominion</span></div>
+      <button class="signout-btn" onclick="goLand()">Sign out</button>
+    </div>
+  </div>
+
+  <div id="bp-demand" class="page on">
+    <div class="wrap">
+      <div class="phdr">
+        <div class="ptag">Place order</div>
+        <div class="pttl">What does your store need?</div>
+        <div class="psub">Your order goes to the St. John's operations team. SmartRoute NL pre-sorts at PAB so goods come directly to you.</div>
+      </div>
+      <div class="two" style="gap:1.1rem;align-items:start;">
+        <div>
+          <!-- Store details -->
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">Your store details</div>
+            <div class="fg">
+              <label class="fl">Store</label>
+              <select class="fsel" id="b-store" onchange="bPreview()">
+                <option value="cb-dom">Corner Brook — Dominion #204</option>
+                <option value="cb-dom2">Corner Brook — Dominion #211 (Confederation)</option>
+                <option value="st-dom">Stephenville — Dominion #88</option>
+                <option value="dl-dom">Deer Lake — Dominion #45</option>
+                <option value="gf-dom">Grand Falls-Windsor — Dominion #67</option>
+              </select>
+            </div>
+
+            <!-- Product code + multi-category -->
+            <div class="fg">
+              <label class="fl">Product code / name</label>
+              <div class="autocomplete-wrap">
+                <input class="fi" id="b-prodcode" placeholder="Type code (e.g. 111) or product name…" autocomplete="off" oninput="acSearch(this.value)"/>
+                <div class="autocomplete-dropdown" id="ac-dropdown"></div>
+              </div>
+              <div id="b-selected-product" style="display:none;margin-top:.38rem;background:var(--gf);border:1px solid rgba(22,169,124,.25);border-radius:7px;padding:.42rem .75rem;font-size:.75rem;display:none;align-items:center;justify-content:space-between;">
+                <span id="b-prod-label" style="font-weight:700;color:var(--g);"></span>
+                <span style="font-size:.65rem;color:var(--ink3);cursor:pointer;" onclick="clearProduct()">✕ clear</span>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label class="fl">Product categories <span style="color:var(--ink4);font-size:.58rem;font-weight:400;text-transform:none;">(select all that apply)</span></label>
+              <div class="multi-check" id="b-cats">
+                <label class="mcheck" onclick="toggleCat(this,'Fresh produce')"><input type="checkbox">🥦 Fresh produce</label>
+                <label class="mcheck" onclick="toggleCat(this,'Dairy')"><input type="checkbox">🥛 Dairy</label>
+                <label class="mcheck" onclick="toggleCat(this,'Frozen goods')"><input type="checkbox">❄️ Frozen</label>
+                <label class="mcheck" onclick="toggleCat(this,'Dry groceries')"><input type="checkbox">🥫 Dry groceries</label>
+                <label class="mcheck" onclick="toggleCat(this,'Beverages')"><input type="checkbox">🧃 Beverages</label>
+                <label class="mcheck" onclick="toggleCat(this,'Pharmaceuticals')"><input type="checkbox">💊 Pharma</label>
+                <label class="mcheck" onclick="toggleCat(this,'Cleaning supplies')"><input type="checkbox">🧹 Cleaning</label>
+                <label class="mcheck" onclick="toggleCat(this,'General merchandise')"><input type="checkbox">📦 General</label>
+              </div>
+              <div id="b-truck-hint" style="display:none;background:var(--gf);border:1px solid rgba(22,169,124,.2);border-radius:7px;padding:.45rem .75rem;font-size:.7rem;color:var(--g);margin-top:.3rem;">
+                ✅ Based on your categories, a <strong id="b-truck-type">shared LTL</strong> truck is recommended. You can change this below.
+              </div>
+            </div>
+
+            <div class="two">
+              <div class="fg">
+                <label class="fl">Quantity (pallets)</label>
+                <input class="fi" id="b-qty" type="number" placeholder="e.g. 8" min="1" max="26" value="8" oninput="bPreview()"/>
+              </div>
+              <div class="fg">
+                <label class="fl">Storage available — <span id="b-cap-val" style="color:var(--g);font-weight:700;">24 pallets</span></label>
+                <input type="range" class="slider" id="b-cap" min="1" max="40" value="24" oninput="document.getElementById('b-cap-val').textContent=this.value+' pallets';bPreview();">
+                <div style="display:flex;justify-content:space-between;font-size:.6rem;color:var(--ink4);font-family:'JetBrains Mono',monospace;margin-top:.18rem;"><span>1</span><span>10</span><span>20</span><span>30</span><span>40+</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery preferences -->
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">Delivery preferences</div>
+            <div class="fg">
+              <label class="fl">Delivery speed</label>
+              <div class="trow">
+                <div class="tbtn on" id="b-sp-std" onclick="bSpeed('std')">📦 Standard <span style="font-size:.6rem;display:block;margin-top:1px;opacity:.7">~2 days</span></div>
+                <div class="tbtn" id="b-sp-fast" onclick="bSpeed('fast')">⚡ Express <span style="font-size:.6rem;display:block;margin-top:1px;opacity:.7">same/next day</span></div>
+                <div class="tbtn" id="b-sp-flex" onclick="bSpeed('flex')">🔄 Flexible <span style="font-size:.6rem;display:block;margin-top:1px;opacity:.7">3–5 days</span></div>
+              </div>
+              <div style="margin-top:.45rem;background:var(--bf);border:1px solid rgba(59,130,246,.15);border-radius:7px;padding:.4rem .75rem;font-size:.72rem;display:flex;align-items:center;gap:.5rem;">
+                <span>📅</span><span>Estimated arrival: <strong id="b-eta-display">Tomorrow 8:00am</strong></span>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl">Truck sharing preference</label>
+              <div class="trow">
+                <div class="tbtn on" id="b-sh-yes" onclick="bShare('yes')">🤝 Share truck</div>
+                <div class="tbtn" id="b-sh-no" onclick="bShare('no')">🔒 Full truck</div>
+              </div>
+              <div id="b-price-display" style="margin-top:.45rem;background:var(--bg);border:1px solid var(--bdr);border-radius:7px;padding:.45rem .85rem;font-size:.75rem;display:flex;justify-content:space-between;align-items:center;">
+                <span style="color:var(--ink3);">Estimated cost:</span>
+                <span id="b-price-val" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--g);">$520 (shared)</span>
+              </div>
+            </div>
+            <div id="b-share-note" style="background:var(--gf);border:1px solid rgba(22,169,124,.2);border-radius:7px;padding:.55rem .8rem;font-size:.72rem;color:var(--g);margin-bottom:.5rem;">
+              🔒 Your order details remain confidential. Other stores only see available truck space — not your business name, order contents, or quantities.
+            </div>
+            <div class="fg">
+              <label class="fl">Special delivery instructions</label>
+              <textarea class="fi" id="b-notes" rows="2" placeholder="Dock 2 only · Refrigerated bay required · Call 30 mins ahead..." style="resize:none;"></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-g btn-lg" style="width:100%;" onclick="bSubmit()">Submit Order to Operations →</button>
+        </div>
+
+        <!-- Preview -->
+        <div>
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">📋 Order preview</div>
+            <div class="preview-box">
+              <div class="pbox-row"><span class="pbox-lbl">Store</span><span class="pbox-val" id="pr-store" style="font-size:.7rem;">Corner Brook — Dominion</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Product</span><span class="pbox-val" id="pr-product">—</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Categories</span><span class="pbox-val" id="pr-cat" style="font-size:.67rem;">—</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Pallets</span><span class="pbox-val" id="pr-qty" style="color:var(--g);">8 pallets</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Storage available</span><span class="pbox-val" id="pr-cap">24 pallets ✓</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Route</span><span class="pbox-val" id="pr-route" style="color:var(--g);">PAB → CB direct · 80km</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Est. delivery</span><span class="pbox-val" id="pr-eta">Tomorrow 8:00am</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Est. cost</span><span class="pbox-val" id="pr-cost" style="color:var(--g);">$520</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">CO2 avoided</span><span class="pbox-val" id="pr-co2" style="color:var(--g);">0.96t</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Decision</span><span id="pr-dec">✅ Direct to your store</span></div>
+            </div>
+          </div>
+          <div class="card card-p">
+            <div class="sttl">🤖 Smart suggestion</div>
+            <div style="background:var(--pf);border:1px solid rgba(139,92,246,.15);border-radius:8px;padding:.75rem;font-size:.73rem;color:var(--ink2);line-height:1.6;">
+              <span class="ai-label" style="margin-bottom:.4rem;display:inline-flex;">🤖 AI insight</span><br>
+              Based on your last 4 weeks, average demand is <strong>7–9 pallets fresh produce</strong>. Another Corner Brook Dominion store has 2 spare pallet slots today — combining orders saves <strong>$180 extra</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track -->
+  <div id="bp-track" class="page">
+    <div class="wrap">
+      <div class="phdr"><div class="ptag">Live tracking</div><div class="pttl">Your active shipments</div></div>
+      <div class="card card-p">
+        <div class="sttl">Shipments in transit — Corner Brook Dominion #204</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;">
+          <div style="border:1px solid rgba(22,169,124,.3);background:var(--gf2);border-radius:9px;padding:.85rem 1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;"><span style="font-size:.85rem;font-weight:700;">Order #SNL-2026-0847</span><span class="badge bg">In transit</span></div>
+            <div style="display:flex;gap:1.5rem;font-size:.73rem;color:var(--ink3);margin-bottom:.65rem;flex-wrap:wrap;"><span>Fresh produce · 8 pallets</span><span>Departed PAB 6:42am</span><span>ETA: 8:30am today</span></div>
+            <!-- Progress bar -->
+            <div style="margin-bottom:.5rem;">
+              <div style="display:flex;align-items:center;gap:.3rem;margin-bottom:.35rem;">
+                <div class="track-icon done">✓</div>
+                <div class="track-connector done"></div>
+                <div class="track-icon done">✓</div>
+                <div class="track-connector done"></div>
+                <div class="track-icon active">🚛</div>
+                <div class="track-connector"></div>
+                <div class="track-icon pending">🏪</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.6rem;color:var(--ink3);font-family:'JetBrains Mono',monospace;"><span>Mainland</span><span>PAB sorted</span><span>En route ●</span><span>Delivered</span></div>
+            </div>
+            <div style="font-size:.73rem;color:var(--ink2);background:var(--bg);border:1px solid var(--bdr);border-radius:7px;padding:.45rem .75rem;">📍 Currently: <strong>65km from Corner Brook on TCH</strong> — 48 min ETA</div>
+          </div>
+          <div style="border:1px solid var(--bdr);background:var(--bg);border-radius:9px;padding:.85rem 1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;"><span style="font-size:.85rem;font-weight:700;">Order #SNL-2026-0831</span><span class="badge bg">Delivered</span></div>
+            <div style="font-size:.72rem;color:var(--ink3);">Dairy products · 6 pallets · Delivered yesterday 9:15am ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div id="bp-history" class="page">
+    <div class="wrap">
+      <div class="phdr"><div class="ptag">Order history</div><div class="pttl">Past order submissions</div></div>
+      <div class="card card-p">
+        <div class="sttl">Last 30 days — Corner Brook Dominion #204</div>
+        <table style="width:100%;border-collapse:collapse;font-size:.77rem;">
+          <thead><tr style="border-bottom:1px solid var(--bdr);">
+            <th style="text-align:left;padding:.4rem .6rem;font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Date</th>
+            <th style="text-align:left;padding:.4rem .6rem;font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Product/Category</th>
+            <th style="text-align:left;padding:.4rem .6rem;font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Pallets</th>
+            <th style="text-align:left;padding:.4rem .6rem;font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Route</th>
+            <th style="text-align:left;padding:.4rem .6rem;font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Cost</th>
+            <th style="text-align:left;padding:.4rem .6rem;font-size:.62rem;color:var(--ink3);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Status</th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--bdr);"><td style="padding:.45rem .6rem;">Mar 21</td><td style="padding:.45rem .6rem;">Fresh produce (111)</td><td style="padding:.45rem .6rem;font-family:'JetBrains Mono',monospace;color:var(--g);">8</td><td style="padding:.45rem .6rem;">PAB → CB direct</td><td style="padding:.45rem .6rem;color:var(--g);font-family:'JetBrains Mono',monospace;">$520</td><td style="padding:.45rem .6rem;"><span class="badge bg">Delivered</span></td></tr>
+            <tr style="border-bottom:1px solid var(--bdr);"><td style="padding:.45rem .6rem;">Mar 20</td><td style="padding:.45rem .6rem;">Dairy (222)</td><td style="padding:.45rem .6rem;font-family:'JetBrains Mono',monospace;color:var(--g);">6</td><td style="padding:.45rem .6rem;">PAB → CB direct</td><td style="padding:.45rem .6rem;color:var(--g);font-family:'JetBrains Mono',monospace;">$390</td><td style="padding:.45rem .6rem;"><span class="badge bg">Delivered</span></td></tr>
+            <tr style="border-bottom:1px solid var(--bdr);"><td style="padding:.45rem .6rem;">Mar 19</td><td style="padding:.45rem .6rem;">Dry groceries (333)</td><td style="padding:.45rem .6rem;font-family:'JetBrains Mono',monospace;color:var(--g);">12</td><td style="padding:.45rem .6rem;">Shared truck · CB</td><td style="padding:.45rem .6rem;color:var(--g);font-family:'JetBrains Mono',monospace;">$624</td><td style="padding:.45rem .6rem;"><span class="badge bg">Delivered</span></td></tr>
+            <tr><td style="padding:.45rem .6rem;">Mar 18</td><td style="padding:.45rem .6rem;">Frozen goods (444)</td><td style="padding:.45rem .6rem;font-family:'JetBrains Mono',monospace;color:var(--am);">4</td><td style="padding:.45rem .6rem;">Rerouted — storm</td><td style="padding:.45rem .6rem;color:var(--am);font-family:'JetBrains Mono',monospace;">$260</td><td style="padding:.45rem .6rem;"><span class="badge bg">Delivered</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ST. JOHN'S OPERATIONS PORTAL -->
+<div id="sc-hq" class="screen">
+  <div class="topbar">
+    <div class="tb-logo" onclick="goLand()">
+      <div class="tb-lbox"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div><div class="tb-ltxt">SmartRoute<b>NL</b></div><div class="tb-ltag">operations portal</div></div>
+    </div>
+    <div class="tb-tabs">
+      <button class="tab on" id="htab-overview" onclick="hPage('overview')">📊 Overview</button>
+      <button class="tab" id="htab-orders" onclick="hPage('orders')">📦 Store Orders <span class="notif-bubble">5</span></button>
+      <button class="tab" id="htab-order" onclick="hPage('order')">🛒 Order &amp; Dispatch</button>
+      <button class="tab" id="htab-map" onclick="hPage('map')">🗺️ Route Map</button>
+      <button class="tab" id="htab-analytics" onclick="hPage('analytics')">📈 Analytics</button>
+    </div>
+    <div class="tb-right">
+      <div class="user-pill"><div class="user-avatar" style="background:#3B82F6;">🏢</div><span>St. John's — Operations</span></div>
+      <button class="signout-btn" onclick="goLand()">Sign out</button>
+    </div>
+  </div>
+
+  <!-- HQ Overview -->
+  <div id="hp-overview" class="page on">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem;">
+        <div><div class="ptag">Operations centre</div><div class="pttl">Sunday March 22 · 3 ferries today</div></div>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <div class="live-badge"><span class="ldot"></span>Live</div>
+          <button class="btn btn-g" onclick="hPage('order')">Order &amp; Dispatch →</button>
+        </div>
+      </div>
+
+      <!-- Central dispatch banner -->
+      <div class="dispatch-banner">
+        <div class="db-left">
+          <div class="db-icon">🚛</div>
+          <div>
+            <div class="db-title">Order &amp; Dispatch Centre</div>
+            <div class="db-sub">5 store orders pending · 3 trucks available · Ferry PAB on schedule 2:15pm</div>
+          </div>
+        </div>
+        <div class="db-actions">
+          <button class="btn btn-o" onclick="hPage('orders')">View store orders</button>
+          <button class="btn btn-g" onclick="hPage('order')">Place mainland order →</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-v" style="color:var(--g);">5</div><div class="kpi-l">Store orders today</div></div>
+        <div class="kpi"><div class="kpi-v" style="color:var(--am);">1</div><div class="kpi-l">Weather alerts</div></div>
+        <div class="kpi"><div class="kpi-v" style="color:var(--g);">3</div><div class="kpi-l">Ferries arriving</div></div>
+        <div class="kpi"><div class="kpi-v" style="color:var(--g);">$4.2K</div><div class="kpi-l">Savings today</div></div>
+      </div>
+
+      <div class="two" style="gap:1rem;">
+        <!-- Smart dispatch recommendations -->
+        <div>
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">🤖 Smart dispatch recommendations</div>
+            <div class="rec best cg">
+              <div class="rec-head"><span class="rec-ico">✅</span><span class="rec-title">Direct dispatch — Corner Brook</span><span class="ai-label">🤖 AI pick</span></div>
+              <div class="rec-body">Combine orders from CB stores (36 pallets) into one shared truck. PAB sort, 80km direct to CB. Weather clear.</div>
+              <div><span class="rec-save">💰 Save $2,160 vs loop</span></div>
+            </div>
+            <div class="rec ca">
+              <div class="rec-head"><span class="rec-ico">⚡</span><span class="rec-title">Priority order — CB Dominion #204</span></div>
+              <div class="rec-body">8 pallets of pharmaceuticals flagged as priority. Assign dedicated truck slot, first departure after ferry docks.</div>
+              <div><span class="badge br" style="margin-top:.35rem;">Priority dispatch</span></div>
+            </div>
+            <div class="rec cr">
+              <div class="rec-head"><span class="rec-ico">🔀</span><span class="rec-title">Reroute — Deer Lake storm</span></div>
+              <div class="rec-body">Storm warning TCH. Hold Deer Lake pallets at PAB, redirect to CB Dominion cold storage. Redeliver Tuesday.</div>
+              <div><span class="badge bb" style="margin-top:.35rem;">Auto-rerouted</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Weather & ferry -->
+        <div>
+          <div class="card card-p">
+            <div class="sttl">🌦 Weather &amp; ferry status</div>
+            <div class="wx-item alert">
+              <span class="wx-ico">⛔</span>
+              <div><div class="wx-title" style="color:var(--re);">Storm — Deer Lake TCH</div><div class="wx-sub">40cm snow · Road closure risk 8pm</div></div>
+              <div class="wx-action"><button class="btn btn-r" onclick="hPage('map')" style="font-size:.68rem;">Map</button></div>
+            </div>
+            <div class="wx-item warn">
+              <span class="wx-ico">⚠️</span>
+              <div><div class="wx-title" style="color:var(--am);">Ferry PAB — slight delay risk</div><div class="wx-sub">Light winds · Currently on schedule 2:15pm</div></div>
+            </div>
+            <div class="wx-item ok">
+              <span class="wx-ico">✅</span>
+              <div><div class="wx-title" style="color:var(--g);">Corner Brook &amp; Stephenville clear</div><div class="wx-sub">All routes open · −3°C</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store orders inbox -->
+  <div id="hp-orders" class="page">
+    <div class="wrap">
+      <div class="phdr">
+        <div class="ptag">Store orders</div>
+        <div class="pttl">Orders from Western NL Dominion stores</div>
+        <div class="psub">Review incoming orders from your stores. Select orders to consolidate into a mainland order below.</div>
+      </div>
+      <div class="two" style="gap:1rem;align-items:start;">
+        <div>
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem;align-items:center;">
+              <div class="sttl" style="margin-bottom:0;border-bottom:none;">5 orders received today</div>
+              <div style="display:flex;gap:.4rem;">
+                <button class="btn btn-o" style="font-size:.7rem;">Filter by region</button>
+                <button class="btn btn-g" style="font-size:.7rem;" onclick="hPage('order')">Place mainland order →</button>
+              </div>
+            </div>
+            <div id="store-orders-list">
+              <div class="order-inbox-item" onclick="selectOrder(this,'Corner Brook #204','Fresh produce + Dairy','14 pallets','Shared OK')">
+                <div class="oi-head"><span class="oi-name">Corner Brook — Dominion #204</span><span class="badge bg">Shared OK</span></div>
+                <div class="oi-meta">Fresh produce (111) + Dairy (222) · 14 pallets · Standard delivery</div>
+              </div>
+              <div class="order-inbox-item" onclick="selectOrder(this,'Corner Brook #211','Dry groceries','9 pallets','Shared OK')">
+                <div class="oi-head"><span class="oi-name">Corner Brook — Dominion #211</span><span class="badge bg">Shared OK</span></div>
+                <div class="oi-meta">Dry groceries (333) · 9 pallets · Standard delivery</div>
+              </div>
+              <div class="order-inbox-item" onclick="selectOrder(this,'Stephenville #88','Dry goods + Frozen','15 pallets','Shared OK')">
+                <div class="oi-head"><span class="oi-name">Stephenville — Dominion #88</span><span class="badge bg">Shared OK</span></div>
+                <div class="oi-meta">Dry goods (333) + Frozen (444) · 15 pallets · Standard</div>
+              </div>
+              <div class="order-inbox-item" onclick="selectOrder(this,'Deer Lake #45','Pharmaceuticals','4 pallets','Full truck')">
+                <div class="oi-head"><span class="oi-name">Deer Lake — Dominion #45</span><span class="badge ba">⚠ Storm zone</span></div>
+                <div class="oi-meta">Pharmaceuticals (555) · 4 pallets · Express · ⚠ Hold at PAB</div>
+              </div>
+              <div class="order-inbox-item" onclick="selectOrder(this,'Grand Falls #67','Dry groceries + Beverages','18 pallets','Shared OK')">
+                <div class="oi-head"><span class="oi-name">Grand Falls-Windsor — Dominion #67</span><span class="badge bg">Shared OK</span></div>
+                <div class="oi-meta">Dry groceries (333) + Beverages (666) · 18 pallets · Flexible</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Selected order summary -->
+        <div class="card card-p" id="selected-order-panel">
+          <div class="sttl">📋 Selected order details</div>
+          <div id="sop-empty" style="text-align:center;padding:2rem 0;color:var(--ink4);font-size:.8rem;">
+            <div style="font-size:2rem;margin-bottom:.5rem;">📦</div>
+            Click an order to view details and link to a mainland order
+          </div>
+          <div id="sop-detail" style="display:none;">
+            <div class="preview-box" style="margin-bottom:.75rem;">
+              <div class="pbox-row"><span class="pbox-lbl">Store</span><span class="pbox-val" id="sop-store">—</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Products</span><span class="pbox-val" id="sop-cat">—</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Pallets</span><span class="pbox-val" id="sop-qty" style="color:var(--g);">—</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Truck pref.</span><span class="pbox-val" id="sop-truck">—</span></div>
+            </div>
+            <button class="btn btn-g" style="width:100%;" onclick="hPage('order')">Link to mainland order →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order & Dispatch -->
+  <div id="hp-order" class="page">
+    <div class="wrap">
+      <div class="phdr">
+        <div class="ptag">Order &amp; dispatch</div>
+        <div class="pttl">Order from mainland, assign trucks</div>
+        <div class="psub">Order from Dominion's distribution centre · Assign to PAB sort · Dispatch direct to stores</div>
+      </div>
+      <div class="two" style="gap:1rem;align-items:start;">
+        <div>
+          <!-- Order form -->
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">🛒 Order from Dominion distribution</div>
+            <div class="fg">
+              <label class="fl">Supplier</label>
+              <select class="fsel" id="hq-supplier">
+                <option>Dominion Distribution Centre — Halifax, NS</option>
+                <option>Dominion Regional Warehouse — Moncton, NB</option>
+              </select>
+            </div>
+
+            <!-- Linked store orders -->
+            <div class="fg">
+              <label class="fl">Link to store orders <span style="color:var(--ink4);font-size:.58rem;font-weight:400;text-transform:none;">(select all to consolidate)</span></label>
+              <div id="hq-store-links" style="display:flex;flex-direction:column;gap:.35rem;">
+                <label style="display:flex;align-items:center;gap:.5rem;padding:.38rem .65rem;border:1px solid var(--bdr);border-radius:7px;background:var(--bg);cursor:pointer;font-size:.78rem;font-weight:600;">
+                  <input type="checkbox" id="link-cb204" onchange="hqUpdateLinked()"> Corner Brook #204 — 14 pallets
+                </label>
+                <label style="display:flex;align-items:center;gap:.5rem;padding:.38rem .65rem;border:1px solid var(--bdr);border-radius:7px;background:var(--bg);cursor:pointer;font-size:.78rem;font-weight:600;">
+                  <input type="checkbox" id="link-cb211" onchange="hqUpdateLinked()"> Corner Brook #211 — 9 pallets
+                </label>
+                <label style="display:flex;align-items:center;gap:.5rem;padding:.38rem .65rem;border:1px solid var(--bdr);border-radius:7px;background:var(--bg);cursor:pointer;font-size:.78rem;font-weight:600;">
+                  <input type="checkbox" id="link-st88" onchange="hqUpdateLinked()"> Stephenville #88 — 15 pallets
+                </label>
+                <label style="display:flex;align-items:center;gap:.5rem;padding:.38rem .65rem;border:1px solid var(--bdr);border-radius:7px;background:var(--bg);cursor:pointer;font-size:.78rem;font-weight:600;">
+                  <input type="checkbox" id="link-gf67" onchange="hqUpdateLinked()"> Grand Falls #67 — 18 pallets
+                </label>
+              </div>
+              <div id="hq-linked-summary" style="margin-top:.45rem;background:var(--gf);border:1px solid rgba(22,169,124,.2);border-radius:7px;padding:.45rem .75rem;font-size:.73rem;color:var(--g);display:none;">
+                ✅ <span id="hq-linked-text">0 stores linked · 0 pallets total</span>
+              </div>
+            </div>
+
+            <!-- Product categories multi-select -->
+            <div class="fg">
+              <label class="fl">Product categories to order <span style="color:var(--ink4);font-size:.58rem;font-weight:400;text-transform:none;">(select all that apply)</span></label>
+              <div class="multi-check" id="hq-cats">
+                <label class="mcheck" onclick="toggleHQCat(this,'Fresh produce')"><input type="checkbox">🥦 Fresh produce</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'Dairy')"><input type="checkbox">🥛 Dairy</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'Frozen goods')"><input type="checkbox">❄️ Frozen</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'Dry groceries')"><input type="checkbox">🥫 Dry groceries</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'Beverages')"><input type="checkbox">🧃 Beverages</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'Pharmaceuticals')"><input type="checkbox">💊 Pharma</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'Cleaning supplies')"><input type="checkbox">🧹 Cleaning</label>
+                <label class="mcheck" onclick="toggleHQCat(this,'General merchandise')"><input type="checkbox">📦 General</label>
+              </div>
+              <div id="hq-ftl-hint" style="display:none;background:var(--bf);border:1px solid rgba(59,130,246,.15);border-radius:7px;padding:.42rem .75rem;font-size:.7rem;color:var(--bl);margin-top:.3rem;">
+                ℹ️ Based on categories and volume, <strong id="hq-truck-suggest">a full truck (FTL)</strong> may be needed. See truck options below.
+              </div>
+            </div>
+
+            <div class="two">
+              <div class="fg">
+                <label class="fl">Total pallets to order</label>
+                <input class="fi" id="hq-qty" type="number" placeholder="e.g. 38" min="1" value="38" oninput="hqPreview()"/>
+              </div>
+              <div class="fg">
+                <label class="fl">Primary destination</label>
+                <select class="fsel" id="hq-dest" onchange="hqPreview()">
+                  <option value="cb">Corner Brook (80km from PAB)</option>
+                  <option value="st">Stephenville (60km from PAB)</option>
+                  <option value="dl">Deer Lake (110km from PAB) ⚠ Storm</option>
+                  <option value="gf">Grand Falls-Windsor (250km from PAB)</option>
+                  <option value="multi">Multiple stops — PAB sort</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Truck assignment -->
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">🚛 Assign truck type</div>
+            <div class="fg">
+              <label class="fl">Truck mode</label>
+              <div class="trow">
+                <div class="tbtn on" id="hq-tr-shared" onclick="hqTruck('shared')">🤝 Shared LTL<span style="font-size:.6rem;display:block;margin-top:1px;opacity:.7">lower cost</span></div>
+                <div class="tbtn" id="hq-tr-full" onclick="hqTruck('full')">📦 Full truck (FTL)<span style="font-size:.6rem;display:block;margin-top:1px;opacity:.7">higher cost</span></div>
+                <div class="tbtn" id="hq-tr-reefer" onclick="hqTruck('reefer')">❄️ Refrigerated<span style="font-size:.6rem;display:block;margin-top:1px;opacity:.7">premium</span></div>
+              </div>
+              <div id="hq-truck-cost-display" style="margin-top:.45rem;background:var(--bg);border:1px solid var(--bdr);border-radius:7px;padding:.45rem .85rem;font-size:.75rem;display:flex;justify-content:space-between;align-items:center;">
+                <span style="color:var(--ink3);">Estimated truck cost:</span>
+                <span id="hq-truck-cost" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--g);">$2,470 (shared LTL)</span>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl">Weather routing</label>
+              <div class="trow">
+                <div class="tbtn on" id="hq-wx-auto" onclick="hqWx('auto')">🤖 Auto-reroute if storm</div>
+                <div class="tbtn" id="hq-wx-manual" onclick="hqWx('manual')">👤 Manual control</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-g btn-lg" style="width:100%;" onclick="hqOrder()">Confirm Order &amp; Generate Dispatch Plan →</button>
+        </div>
+
+        <!-- Available trucks + preview -->
+        <div>
+          <div class="card card-p" style="margin-bottom:.75rem;">
+            <div class="sttl">🚛 Available trucks from mainland</div>
+            <div class="truck-order">
+              <div class="to-head" onclick="togHQ('t1')">
+                <div>
+                  <div class="to-name">Truck #A-204 — Halifax → PAB</div>
+                  <div class="to-meta">Departs tonight · 26 pallet capacity · Refrigerated available</div>
+                </div>
+                <span class="badge bg">Best match</span>
+              </div>
+              <div id="t1" style="display:block;">
+                <div class="to-body">
+                  <div class="cap-bar"><div class="cap-fill" style="width:0%;background:var(--g);"></div></div>
+                  <div class="cap-labels"><span>0% booked</span><span>26 pallets free</span></div>
+                  <div class="dest-tags">
+                    <div class="dtag active">📍 PAB sort</div>
+                    <div class="dtag active">Corner Brook</div>
+                    <div class="dtag">Stephenville</div>
+                  </div>
+                  <div class="split-row">
+                    <div class="split-item"><div class="split-v" id="t1-ppallet">$65</div><div class="split-l">per pallet</div></div>
+                    <div class="split-item"><div class="split-v">6hrs</div><div class="split-l">to PAB</div></div>
+                    <div class="split-item"><div class="split-v">80km</div><div class="split-l">PAB to CB</div></div>
+                  </div>
+                  <button class="order-btn" onclick="hqBook('A-204')">📋 Book this truck</button>
+                </div>
+              </div>
+            </div>
+            <div class="truck-order">
+              <div class="to-head" onclick="togHQ('t2')">
+                <div>
+                  <div class="to-name">Truck #B-187 — Moncton → PAB</div>
+                  <div class="to-meta">Departs tomorrow 4am · 24 pallet capacity · Dry goods</div>
+                </div>
+                <span class="badge ba">Available</span>
+              </div>
+              <div id="t2" style="display:none;">
+                <div class="to-body">
+                  <div class="cap-bar"><div class="cap-fill" style="width:25%;background:var(--am);"></div></div>
+                  <div class="cap-labels"><span>25% booked (other)</span><span>18 pallets free</span></div>
+                  <div class="dest-tags">
+                    <div class="dtag active">📍 PAB sort</div>
+                    <div class="dtag active">Corner Brook</div>
+                    <div class="dtag active">Grand Falls</div>
+                  </div>
+                  <div class="split-row">
+                    <div class="split-item"><div class="split-v" id="t2-ppallet">$62</div><div class="split-l">per pallet</div></div>
+                    <div class="split-item"><div class="split-v">8hrs</div><div class="split-l">to PAB</div></div>
+                    <div class="split-item"><div class="split-v">Shared</div><div class="split-l">LTL</div></div>
+                  </div>
+                  <button class="order-btn" onclick="hqBook('B-187')">📋 Book this truck</button>
+                </div>
+              </div>
+            </div>
+            <div class="truck-order">
+              <div class="to-head" onclick="togHQ('t3')">
+                <div>
+                  <div class="to-name">Truck #C-093 — Truro → PAB (Reefer)</div>
+                  <div class="to-meta">Departs tonight · 20 pallet capacity · Full cold chain</div>
+                </div>
+                <span class="badge bb">Reefer</span>
+              </div>
+              <div id="t3" style="display:none;">
+                <div class="to-body">
+                  <div class="cap-bar"><div class="cap-fill" style="width:40%;background:var(--bl);"></div></div>
+                  <div class="cap-labels"><span>40% booked</span><span>12 pallets free</span></div>
+                  <div class="dest-tags">
+                    <div class="dtag active">📍 PAB sort</div>
+                    <div class="dtag active">❄️ Corner Brook</div>
+                  </div>
+                  <div class="split-row">
+                    <div class="split-item"><div class="split-v" id="t3-ppallet">$78</div><div class="split-l">per pallet</div></div>
+                    <div class="split-item"><div class="split-v">5hrs</div><div class="split-l">to PAB</div></div>
+                    <div class="split-item"><div class="split-v">−18°C</div><div class="split-l">cold chain</div></div>
+                  </div>
+                  <button class="order-btn" onclick="hqBook('C-093')">📋 Book this truck</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Order preview -->
+          <div class="card card-p">
+            <div class="sttl">📋 Order preview</div>
+            <div class="preview-box">
+              <div class="pbox-row"><span class="pbox-lbl">Destination</span><span class="pbox-val" id="hqpr-dest">Corner Brook</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Pallets ordered</span><span class="pbox-val" id="hqpr-qty" style="color:var(--g);">38 pallets</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Route</span><span class="pbox-val" id="hqpr-route" style="color:var(--g);">PAB direct · 80km</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Sort location</span><span class="pbox-val" style="color:var(--g);">PAB terminal · not SJ ✓</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Truck cost</span><span class="pbox-val" id="hqpr-cost" style="color:var(--g);">$2,470</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">CO2 avoided</span><span class="pbox-val" id="hqpr-co2" style="color:var(--g);">4.56t</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Weather check</span><span class="pbox-val" style="color:var(--g);">✅ Route clear</span></div>
+              <div class="pbox-row"><span class="pbox-lbl">Total saving</span><span class="pbox-val" id="hqpr-total">$2,280 + 4.56t CO2</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Route map -->
+  <div id="hp-map" class="page">
+    <div class="wrap">
+      <div class="phdr"><div class="ptag">Route map</div><div class="pttl">Live routing — hover for details</div></div>
+      <div class="two" style="gap:1rem;align-items:start;">
+        <div class="map-card" style="position:relative;">
+          <div class="map-tb">
+            <button class="mbtn on">All routes</button>
+            <button class="mbtn">Direct only</button>
+            <button class="mbtn">Storm zones</button>
+            <div style="margin-left:auto;display:flex;gap:.85rem;font-size:.65rem;color:var(--ink3);">
+              <span style="display:flex;align-items:center;gap:.35rem;"><span style="width:18px;height:2px;background:#16A97C;display:inline-block;border-radius:1px;"></span>Confirmed</span>
+              <span style="display:flex;align-items:center;gap:.35rem;"><span style="width:18px;height:2px;background:var(--re);display:inline-block;border-radius:1px;"></span>Risk</span>
+            </div>
+          </div>
+          <svg width="100%" viewBox="0 0 580 380" style="display:block;padding:.75rem;">
+            <rect width="580" height="380" fill="#EBF2E8" rx="8"/>
+            <path d="M95,138 Q122,90 162,76 Q208,60 262,72 Q306,82 344,76 Q382,70 418,96 Q454,122 460,164 Q470,210 452,250 Q432,292 402,322 Q368,354 330,364 Q288,376 248,360 Q208,344 174,314 Q136,278 116,234 Q96,196 95,164 Z" fill="#D4E8C2" stroke="#B8D49A" stroke-width="1.5"/>
+            <path d="M300,25 Q370,12 438,20 Q504,30 548,70 Q582,106 578,158 Q574,202 552,240 Q526,278 494,292" fill="#C8E0B0" stroke="#B0CC96" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="440" y="90" font-family="sans-serif" font-size="10" fill="#7A9060" font-weight="500">Labrador</text>
+            <path d="M148,250 Q338,318 468,210" fill="none" stroke="rgba(229,72,77,.25)" stroke-width="1.5" stroke-dasharray="7 5"/>
+            <path d="M148,250 Q184,222 218,196" fill="none" stroke="#16A97C" stroke-width="3" stroke-linecap="round"/>
+            <path d="M148,250 Q174,236 235,228" fill="none" stroke="#16A97C" stroke-width="2" stroke-dasharray="5 3" opacity=".7"/>
+            <circle cx="258" cy="162" r="32" fill="rgba(229,72,77,.07)" stroke="rgba(229,72,77,.22)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="258" y="148" font-family="sans-serif" font-size="9" fill="rgba(229,72,77,.65)" text-anchor="middle" font-weight="700">⛔ Storm zone</text>
+            <g style="cursor:pointer;" onmouseenter="mTip(event,'Port aux Basques','Ferry terminal · Sort point here','Saves 1,600km road loop','Cost: $0 extra · 80km to CB','3 ferries today')" onmouseleave="mHide()">
+              <circle cx="148" cy="250" r="12" fill="rgba(22,169,124,.15)" stroke="#16A97C" stroke-width="2.5"/>
+              <circle cx="148" cy="250" r="6" fill="#16A97C"/>
+              <circle cx="148" cy="250" r="18" fill="none" stroke="#16A97C" stroke-width="1" opacity=".2" style="animation:pulse 2s infinite;"/>
+            </g>
+            <text x="165" y="246" font-family="sans-serif" font-size="10" font-weight="700" fill="#1A1D18">Port aux Basques</text>
+            <text x="165" y="258" font-family="sans-serif" font-size="8" fill="#7B7E74">Ferry · sort here · 3 ferries</text>
+            <rect x="142" y="220" width="36" height="14" rx="4" fill="rgba(22,169,124,.18)"/>
+            <text x="160" y="231" font-family="sans-serif" font-size="9" font-weight="700" fill="#16A97C" text-anchor="middle">80km</text>
+            <g style="cursor:pointer;" onmouseenter="mTip(event,'Corner Brook','2 Dominion stores · All clear','38 pallets inbound today','Save: $2,280 vs loop','ETA: 8:30am')" onmouseleave="mHide()">
+              <circle cx="218" cy="196" r="11" fill="rgba(22,169,124,.15)" stroke="#16A97C" stroke-width="2"/>
+              <circle cx="218" cy="196" r="5.5" fill="#16A97C"/>
+            </g>
+            <text x="234" y="192" font-family="sans-serif" font-size="10" font-weight="700" fill="#1A1D18">Corner Brook</text>
+            <text x="234" y="202" font-family="sans-serif" font-size="8" fill="#7B7E74">2 Dominion stores · 80km from PAB</text>
+            <g style="cursor:pointer;" onmouseenter="mTip(event,'Stephenville','Dominion #88 · Light snow warning','15 pallets inbound','Cost: $58/pallet','Monitor weather')" onmouseleave="mHide()">
+              <circle cx="235" cy="228" r="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B" stroke-width="1.8"/>
+              <circle cx="235" cy="228" r="4.5" fill="#F59E0B"/>
+            </g>
+            <text x="250" y="225" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#1A1D18">Stephenville</text>
+            <g style="cursor:pointer;" onmouseenter="mTip(event,'Deer Lake ⛔','STORM WARNING active','40cm snow expected 8pm','Rerouted to Corner Brook','Delivery rescheduled Tue')" onmouseleave="mHide()">
+              <circle cx="258" cy="178" r="9" fill="rgba(229,72,77,.12)" stroke="rgba(229,72,77,.5)" stroke-width="1.8"/>
+              <circle cx="258" cy="178" r="4.5" fill="rgba(229,72,77,.65)"/>
+            </g>
+            <text x="272" y="176" font-family="sans-serif" font-size="9" fill="#E5484D" font-weight="700">Deer Lake ⛔</text>
+            <circle cx="348" cy="148" r="8" fill="rgba(59,130,246,.15)" stroke="#3B82F6" stroke-width="1.5"/>
+            <circle cx="348" cy="148" r="4" fill="#3B82F6"/>
+            <text x="360" y="146" font-family="sans-serif" font-size="9" font-weight="600" fill="#1A1D18">Grand Falls</text>
+            <g style="cursor:pointer;" onmouseenter="mTip(event,'St. Johns — Operations','Regional operations office','OLD: sort everything here','NEW: sort at PAB instead','Save: $1,200/load')" onmouseleave="mHide()">
+              <circle cx="468" cy="210" r="11" fill="rgba(229,72,77,.08)" stroke="rgba(229,72,77,.3)" stroke-width="1.8"/>
+              <circle cx="468" cy="210" r="5.5" fill="rgba(229,72,77,.45)"/>
+            </g>
+            <text x="452" y="198" font-family="sans-serif" font-size="9.5" fill="rgba(229,72,77,.65)" font-weight="700">St. John's</text>
+            <text x="456" y="208" font-family="sans-serif" font-size="8" fill="rgba(229,72,77,.4)">old sort point</text>
+            <rect x="18" y="328" width="200" height="44" rx="5" fill="rgba(255,255,255,.88)" stroke="var(--bdr)" stroke-width="1"/>
+            <line x1="28" y1="342" x2="48" y2="342" stroke="#16A97C" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="53" y="346" font-family="sans-serif" font-size="8" fill="#454840">SmartRoute NL direct route</text>
+            <line x1="28" y1="358" x2="48" y2="358" stroke="rgba(229,72,77,.38)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="53" y="362" font-family="sans-serif" font-size="8" fill="rgba(229,72,77,.5)">Old 1,600km loop</text>
+          </svg>
+          <div class="map-tip" id="maptip" style="position:absolute;top:80px;left:40px;">
+            <div class="mt-title" id="mt-title"></div>
+            <div class="mt-row"><span class="mt-lbl" id="mt-la"></span><span class="mt-val" id="mt-va"></span></div>
+            <div class="mt-row"><span class="mt-lbl" id="mt-lb"></span><span class="mt-val" id="mt-vb"></span></div>
+            <div class="mt-row"><span class="mt-lbl" id="mt-lc"></span><span class="mt-val" id="mt-vc" style="color:var(--g);"></span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div class="card card-p">
+            <div class="sttl">Live route status</div>
+            <div style="display:flex;flex-direction:column;gap:.4rem;">
+              <div style="display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;background:var(--gf2);border:1px solid rgba(22,169,124,.18);border-radius:7px;">
+                <div style="width:7px;height:7px;border-radius:50%;background:#16A97C;flex-shrink:0;"></div>
+                <div><div style="font-size:.77rem;font-weight:700;">PAB → Corner Brook</div><div style="font-size:.65rem;color:var(--ink3);">38 pallets · confirmed · clear</div></div>
+                <span class="badge bg" style="margin-left:auto;">Go</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;background:var(--af);border:1px solid rgba(245,158,11,.18);border-radius:7px;">
+                <div style="width:7px;height:7px;border-radius:50%;background:#F59E0B;flex-shrink:0;"></div>
+                <div><div style="font-size:.77rem;font-weight:700;">PAB → Stephenville</div><div style="font-size:.65rem;color:var(--ink3);">15 pallets · light snow · monitor</div></div>
+                <span class="badge ba" style="margin-left:auto;">Watch</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;background:var(--rf);border:1px solid rgba(229,72,77,.18);border-radius:7px;">
+                <div style="width:7px;height:7px;border-radius:50%;background:#E5484D;flex-shrink:0;"></div>
+                <div><div style="font-size:.77rem;font-weight:700;">Deer Lake — REROUTED</div><div style="font-size:.65rem;color:var(--ink3);">Held at CB · storm risk</div></div>
+                <span class="badge br" style="margin-left:auto;">Rerouted</span>
+              </div>
+            </div>
+          </div>
+          <div class="card card-p">
+            <div class="sttl">Cost comparison</div>
+            <div style="display:flex;flex-direction:column;gap:.3rem;">
+              <div style="display:flex;justify-content:space-between;font-size:.76rem;padding:.33rem 0;border-bottom:1px solid var(--bdr);"><span style="color:var(--ink3);">Old loop (via SJ)</span><span style="color:var(--re);font-family:'JetBrains Mono',monospace;font-weight:600;">$2,400/load</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.76rem;padding:.33rem 0;border-bottom:1px solid var(--bdr);"><span style="color:var(--ink3);">SmartRoute NL direct (CB)</span><span style="color:var(--g);font-family:'JetBrains Mono',monospace;font-weight:600;">$1,200/load</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.76rem;padding:.33rem 0;border-bottom:1px solid var(--bdr);"><span style="color:var(--ink3);">CO2 old loop</span><span style="color:var(--re);font-family:'JetBrains Mono',monospace;font-weight:600;">2.56t/load</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.76rem;padding:.4rem 0;"><span style="color:var(--g);font-weight:700;">Your saving</span><span style="color:var(--g);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.88rem;">$1,200 + 1.36t</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics -->
+  <div id="hp-analytics" class="page">
+    <div class="wrap">
+      <div class="phdr"><div class="ptag">Analytics</div><div class="pttl">Performance — March 2026</div></div>
+      <div class="metric-row">
+        <div class="metric"><div class="metric-ico">💰</div><div class="metric-v">$38K</div><div class="metric-l">Cost savings</div></div>
+        <div class="metric"><div class="metric-ico">⏱</div><div class="metric-v">2.3d</div><div class="metric-l">Faster delivery</div></div>
+        <div class="metric"><div class="metric-ico">🌱</div><div class="metric-v">12.4t</div><div class="metric-l">CO2 avoided</div></div>
+        <div class="metric"><div class="metric-ico">🚛</div><div class="metric-v">78%</div><div class="metric-l">Truck utilisation</div></div>
+      </div>
+      <div class="two" style="gap:1rem;">
+        <div class="chart-card">
+          <div class="chart-hdr"><div><div class="chart-ttl">💰 Cost savings by route</div></div><div><div class="chart-big">$38K</div><div class="chart-d">↑ 23% vs last month</div></div></div>
+          <div class="bar-chart">
+            <div class="bc-row"><span class="bc-lbl">PAB → CB</span><div class="bc-track"><div class="bc-fill" style="width:88%;background:#16A97C;"><span class="bc-lbl2">$18.4K</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">PAB → Stephenville</span><div class="bc-track"><div class="bc-fill" style="width:52%;background:#16A97C;"><span class="bc-lbl2">$10.8K</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">PAB → Deer Lake</span><div class="bc-track"><div class="bc-fill" style="width:20%;background:#F59E0B;"><span class="bc-lbl2">$4.2K</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Backhaul W→E</span><div class="bc-track"><div class="bc-fill" style="width:34%;background:#3B82F6;"><span class="bc-lbl2">$7.1K</span></div></div></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-hdr"><div><div class="chart-ttl">🌱 CO2 emissions saved</div></div><div><div class="chart-big" style="color:var(--g);">12.4t</div><div class="chart-d">↓ 34% less than loop</div></div></div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 110 110" width="110" height="110" style="flex-shrink:0;">
+              <circle cx="55" cy="55" r="40" fill="none" stroke="var(--bg3)" stroke-width="16"/>
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#16A97C" stroke-width="16" stroke-dasharray="220 31" stroke-dashoffset="56"/>
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#F59E0B" stroke-width="16" stroke-dasharray="50 201" stroke-dashoffset="-164"/>
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#3B82F6" stroke-width="16" stroke-dasharray="20 231" stroke-dashoffset="-214"/>
+              <text x="55" y="51" font-family="sans-serif" font-size="13" font-weight="800" fill="#1A1D18" text-anchor="middle">12.4t</text>
+              <text x="55" y="63" font-family="sans-serif" font-size="7.5" fill="#7B7E74" text-anchor="middle">CO2 saved</text>
+            </svg>
+            <div class="dl-list">
+              <div class="dl-item"><div class="dl-dot" style="background:#16A97C;"></div><span class="dl-lbl">Corner Brook</span><span class="dl-val" style="color:#16A97C;">7.2t</span></div>
+              <div class="dl-item"><div class="dl-dot" style="background:#F59E0B;"></div><span class="dl-lbl">Stephenville</span><span class="dl-val" style="color:#F59E0B;">3.2t</span></div>
+              <div class="dl-item"><div class="dl-dot" style="background:#3B82F6;"></div><span class="dl-lbl">Backhaul</span><span class="dl-val" style="color:#3B82F6;">2.0t</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-hdr"><div><div class="chart-ttl">⏱ Delivery time saved (days)</div></div><div><div class="chart-big">2.3d</div></div></div>
+          <div class="bar-chart">
+            <div class="bc-row"><span class="bc-lbl">Fresh produce</span><div class="bc-track"><div class="bc-fill" style="width:90%;background:#16A97C;"><span class="bc-lbl2">3.1d</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Dairy</span><div class="bc-track"><div class="bc-fill" style="width:72%;background:#16A97C;"><span class="bc-lbl2">2.4d</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Pharma</span><div class="bc-track"><div class="bc-fill" style="width:65%;background:#3B82F6;"><span class="bc-lbl2">2.2d</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Dry goods</span><div class="bc-track"><div class="bc-fill" style="width:38%;background:#7B7E74;"><span class="bc-lbl2">1.3d</span></div></div></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-hdr"><div><div class="chart-ttl">🚛 Truck utilisation</div></div><div><div class="chart-big">78%</div><div class="chart-d">↑ from 52% old system</div></div></div>
+          <div class="bar-chart">
+            <div class="bc-row"><span class="bc-lbl">Shared LTL</span><div class="bc-track"><div class="bc-fill" style="width:92%;background:#16A97C;"><span class="bc-lbl2">92%</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Full FTL</span><div class="bc-track"><div class="bc-fill" style="width:78%;background:#16A97C;"><span class="bc-lbl2">78%</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Return loads</span><div class="bc-track"><div class="bc-fill" style="width:55%;background:#F59E0B;"><span class="bc-lbl2">55%</span></div></div></div>
+            <div class="bc-row"><span class="bc-lbl">Old system</span><div class="bc-track"><div class="bc-fill" style="width:52%;background:#D0D3CB;"><span class="bc-lbl2" style="color:var(--ink3);">52%</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal_wrap">
+  <div id="modal_inner">
+    <div class="modal">
+      <div class="modal-ttl" id="m-ttl">Confirm order</div>
+      <div class="modal-sub" id="m-sub">Review your submission before sending to Operations</div>
+      <div class="preview-box" id="m-preview">
+        <div class="pbox-row"><span class="pbox-lbl">Store</span><span class="pbox-val" id="mc-store">—</span></div>
+        <div class="pbox-row"><span class="pbox-lbl">Product</span><span class="pbox-val" id="mc-product">—</span></div>
+        <div class="pbox-row"><span class="pbox-lbl">Pallets</span><span class="pbox-val" id="mc-qty">—</span></div>
+        <div class="pbox-row"><span class="pbox-lbl">Route</span><span class="pbox-val" id="mc-route">—</span></div>
+        <div class="pbox-row"><span class="pbox-lbl">Est. delivery</span><span class="pbox-val" id="mc-eta">—</span></div>
+        <div class="pbox-row"><span class="pbox-lbl">Est. cost</span><span class="pbox-val" id="mc-cost">—</span></div>
+        <div class="pbox-row"><span class="pbox-lbl">Truck sharing</span><span class="pbox-val" id="mc-share">—</span></div>
+      </div>
+      <div class="mbtns">
+        <button class="m-cancel" onclick="closeModal()">Cancel</button>
+        <button class="m-confirm" onclick="confirmSubmit()">Confirm &amp; Send to Operations →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success_wrap">
+  <div id="success_inner">
+    <div class="sbox">
+      <div class="s-ico">✅</div>
+      <div class="s-ttl" id="s-ttl">Order Sent!</div>
+      <div class="s-msg" id="s-msg">Your order has been sent to Operations. SmartRoute NL will sort at PAB and dispatch directly to your store.</div>
+      <div class="s-kpis">
+        <div class="sk"><div class="sk-v" id="sk1">0</div><div class="sk-l">Pallets</div></div>
+        <div class="sk"><div class="sk-v" id="sk2">8am</div><div class="sk-l">ETA</div></div>
+        <div class="sk"><div class="sk-v" id="sk3">0t</div><div class="sk-l">CO2 saved</div></div>
+      </div>
+      <button class="s-close" onclick="closeSuccess()">Done</button>
+      <span class="s-track-link" onclick="closeSuccessTrack()">📍 Track this order →</span>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER SERVICE FLOAT -->
+<div class="cs-float" id="cs-float">
+  <div class="cs-panel" id="cs-panel">
+    <div class="cs-header">
+      <span class="cs-title">💬 SmartRoute NL Support</span>
+      <button class="cs-close" onclick="toggleCS()">✕</button>
+    </div>
+    <div class="cs-body">
+      <div class="cs-msgs" id="cs-msgs">
+        <div class="cs-msg agent">Hi! I'm here to help with orders, deliveries, or any logistics questions. How can I assist?</div>
+      </div>
+      <div class="cs-input-row">
+        <input class="cs-inp" id="cs-inp" placeholder="Type your message…" onkeydown="if(event.key==='Enter')csSend()"/>
+        <button class="cs-send" onclick="csSend()">Send</button>
+      </div>
+    </div>
+  </div>
+  <button class="cs-btn" onclick="toggleCS()" title="Customer support">💬</button>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────
+var bSpeedVal='std', bSharing='yes', curScreen='land';
+var hqTruckMode='shared', hqWxMode='auto';
+var selectedProduct=null;
+var selectedBranchCats=[];
+var selectedHQCats=[];
+
+var DEST_MAP={
+  'cb-dom':'Corner Brook','cb-dom2':'Corner Brook',
+  'st-dom':'Stephenville','dl-dom':'Deer Lake','gf-dom':'Grand Falls'
+};
+
+// Product catalog: code → {name, cat}
+var PRODUCTS={
+  '111':{name:'Cabbage',cat:'Fresh produce'},
+  '222':{name:'Milk (2L)',cat:'Dairy'},
+  '333':{name:'White Bread',cat:'Dry groceries'},
+  '444':{name:'Frozen Pizza',cat:'Frozen goods'},
+  '555':{name:'Ibuprofen 200mg',cat:'Pharmaceuticals'},
+  '666':{name:'Orange Juice',cat:'Beverages'},
+  '777':{name:'All-Purpose Cleaner',cat:'Cleaning supplies'},
+  '888':{name:'Tomatoes',cat:'Fresh produce'},
+  '999':{name:'Cheddar Cheese',cat:'Dairy'},
+  '100':{name:'Apples (bag)',cat:'Fresh produce'},
+  '200':{name:'Butter (454g)',cat:'Dairy'},
+  '300':{name:'Pasta (500g)',cat:'Dry groceries'},
+};
+
+// ── NAVIGATION ──────────────────────────────────────────
+function loginAs(role){
+  document.getElementById('sc-land').classList.remove('on');
+  document.getElementById('sc-'+role).classList.add('on');
+  curScreen=role;
+}
+function goLand(){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
+  document.getElementById('sc-land').classList.add('on');
+}
+function bPage(p){
+  document.querySelectorAll('#sc-branch .page').forEach(function(x){x.classList.remove('on');});
+  document.querySelectorAll('#sc-branch .tab').forEach(function(x){x.classList.remove('on');});
+  document.getElementById('bp-'+p).classList.add('on');
+  document.getElementById('btab-'+p).classList.add('on');
+}
+function hPage(p){
+  document.querySelectorAll('#sc-hq .page').forEach(function(x){x.classList.remove('on');});
+  document.querySelectorAll('#sc-hq .tab').forEach(function(x){x.classList.remove('on');});
+  document.getElementById('hp-'+p).classList.add('on');
+  document.getElementById('htab-'+p).classList.add('on');
+}
+
+// ── AUTOCOMPLETE ───────────────────────────────────────
+function acSearch(val){
+  var dropdown=document.getElementById('ac-dropdown');
+  if(!val||val.length<1){dropdown.style.display='none';return;}
+  var lower=val.toLowerCase();
+  var results=[];
+  Object.keys(PRODUCTS).forEach(function(code){
+    var p=PRODUCTS[code];
+    if(code.startsWith(val)||p.name.toLowerCase().indexOf(lower)>=0){
+      results.push({code:code,name:p.name,cat:p.cat});
+    }
+  });
+  if(!results.length){dropdown.style.display='none';return;}
+  var html=results.slice(0,6).map(function(r){
+    return '<div class="autocomplete-item" onclick="selectProduct(\''+r.code+'\',\''+r.name+'\',\''+r.cat+'\')"><span class="ac-code">'+r.code+'</span><span class="ac-name">'+r.name+'</span><span class="ac-cat">'+r.cat+'</span></div>';
+  }).join('');
+  dropdown.innerHTML=html;
+  dropdown.style.display='block';
+}
+function selectProduct(code,name,cat){
+  selectedProduct={code:code,name:name,cat:cat};
+  document.getElementById('b-prodcode').value=code+' — '+name;
+  document.getElementById('ac-dropdown').style.display='none';
+  var lbl=document.getElementById('b-prod-label');
+  lbl.textContent=name+' ('+code+') · '+cat;
+  document.getElementById('b-selected-product').style.display='flex';
+  bPreview();
+}
+function clearProduct(){
+  selectedProduct=null;
+  document.getElementById('b-prodcode').value='';
+  document.getElementById('b-selected-product').style.display='none';
+  bPreview();
+}
+document.addEventListener('click',function(e){
+  var dd=document.getElementById('ac-dropdown');
+  if(dd&&!dd.contains(e.target)&&e.target.id!=='b-prodcode') dd.style.display='none';
+});
+
+// ── MULTI-SELECT CATEGORIES ───────────────────────────
+function toggleCat(el,catName){
+  el.classList.toggle('on');
+  if(el.classList.contains('on')){
+    if(selectedBranchCats.indexOf(catName)<0) selectedBranchCats.push(catName);
+  } else {
+    selectedBranchCats=selectedBranchCats.filter(function(c){return c!==catName;});
+  }
+  updateTruckHint();
+  bPreview();
+}
+function toggleHQCat(el,catName){
+  el.classList.toggle('on');
+  if(el.classList.contains('on')){
+    if(selectedHQCats.indexOf(catName)<0) selectedHQCats.push(catName);
+  } else {
+    selectedHQCats=selectedHQCats.filter(function(c){return c!==catName;});
+  }
+  updateHQTruckHint();
+}
+function updateTruckHint(){
+  var hint=document.getElementById('b-truck-hint');
+  var ttype=document.getElementById('b-truck-type');
+  if(!hint) return;
+  var hasFrozen=selectedBranchCats.indexOf('Frozen goods')>=0||selectedBranchCats.indexOf('Dairy')>=0;
+  var multiple=selectedBranchCats.length>2;
+  if(selectedBranchCats.length>0){
+    hint.style.display='block';
+    ttype.textContent=hasFrozen?'refrigerated (reefer) truck':multiple?'full truck (FTL)':'shared LTL truck';
+  } else {
+    hint.style.display='none';
+  }
+}
+function updateHQTruckHint(){
+  var hint=document.getElementById('hq-ftl-hint');
+  var sug=document.getElementById('hq-truck-suggest');
+  if(!hint) return;
+  var qty=parseInt(document.getElementById('hq-qty').value)||0;
+  var hasFrozen=selectedHQCats.indexOf('Frozen goods')>=0||selectedHQCats.indexOf('Dairy')>=0;
+  if(selectedHQCats.length>0){
+    hint.style.display='block';
+    if(hasFrozen) sug.textContent='a refrigerated (reefer) truck';
+    else if(qty>20||selectedHQCats.length>3) sug.textContent='a full truck (FTL)';
+    else sug.textContent='a shared LTL truck';
+  } else {
+    hint.style.display='none';
+  }
+}
+
+// ── BRANCH FORM ────────────────────────────────────────
+function bSpeed(s){
+  bSpeedVal=s;
+  ['std','fast','flex'].forEach(function(x){
+    var el=document.getElementById('b-sp-'+x); if(el) el.className='tbtn'+(x===s?' on':'');
+  });
+  var etaMap={std:'Tomorrow 8:00am',fast:'Today 6:00pm',flex:'In 3–5 days'};
+  var etaEl=document.getElementById('b-eta-display');
+  if(etaEl) etaEl.textContent=etaMap[s];
+  bPreview();
+}
+function bShare(s){
+  bSharing=s;
+  ['yes','no'].forEach(function(x){
+    var el=document.getElementById('b-sh-'+x); if(el) el.className='tbtn'+(x===s?' on':'');
+  });
+  var note=document.getElementById('b-share-note');
+  if(note) note.style.display=s==='yes'?'block':'none';
+  bPreview();
+}
+function bPreview(){
+  var store=document.getElementById('b-store');
+  var qty=parseInt(document.getElementById('b-qty').value)||0;
+  var cap=parseInt(document.getElementById('b-cap').value)||0;
+  var storeVal=store?store.value:'cb-dom';
+  var dest=DEST_MAP[storeVal]||'Corner Brook';
+  var storeName=store?store.options[store.selectedIndex].text:'Corner Brook — Dominion';
+  var fits=qty<=cap;
+  var co2=(qty*0.12).toFixed(1);
+  var etaMap={std:'Tomorrow 8:00am',fast:'Today 6:00pm',flex:'In 3–5 days'};
+  var routeOk=dest!=='Deer Lake';
+  var routeStr=routeOk?'PAB → '+dest+' direct · 80km':'⚠ PAB → '+dest+' · Storm risk';
+  // Cost: shared=65/pallet, full=85/pallet + 20% for speed
+  var baseRate=bSharing==='yes'?65:85;
+  var speedMult={std:1,fast:1.35,flex:0.88};
+  var cost=Math.round(qty*baseRate*(speedMult[bSpeedVal]||1));
+  set('pr-store',storeName.length>28?storeName.substring(0,28)+'...':storeName);
+  set('pr-product',selectedProduct?selectedProduct.name+' ('+selectedProduct.code+')':'—');
+  set('pr-cat',selectedBranchCats.length?selectedBranchCats.join(', '):'—');
+  set('pr-qty',qty+' pallets');
+  set('pr-cap',cap+' pallets '+(fits?'✓':'⚠ adjust'));
+  col('pr-cap',fits?'var(--g)':'var(--re)');
+  set('pr-route',routeStr);
+  col('pr-route',routeOk?'var(--g)':'var(--am)');
+  set('pr-eta',etaMap[bSpeedVal]);
+  set('pr-cost','$'+cost);
+  set('pr-co2',co2+'t avoided');
+  set('pr-dec',(routeOk?'✅':'⚠️')+' '+(bSharing==='yes'?'Shared truck · confidential':'Full truck · private')+' · '+dest);
+  var priceEl=document.getElementById('b-price-val');
+  if(priceEl) priceEl.textContent='$'+cost+' ('+(bSharing==='yes'?'shared':'full truck')+')';
+}
+
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function col(id,c){var e=document.getElementById(id);if(e)e.style.color=c;}
+
+function bSubmit(){
+  var store=document.getElementById('b-store');
+  var qty=parseInt(document.getElementById('b-qty').value)||0;
+  if(!qty){alert('Please enter a quantity.');return;}
+  var storeVal=store?store.value:'cb-dom';
+  var dest=DEST_MAP[storeVal]||'Corner Brook';
+  var storeName=store?store.options[store.selectedIndex].text:'Corner Brook — Dominion';
+  var co2=(qty*0.12).toFixed(1);
+  var etaMap={std:'Tomorrow 8:00am',fast:'Today 6:00pm',flex:'In 3–5 days'};
+  var baseRate=bSharing==='yes'?65:85;
+  var speedMult={std:1,fast:1.35,flex:0.88};
+  var cost=Math.round(qty*baseRate*(speedMult[bSpeedVal]||1));
+  set('mc-store',storeName);
+  set('mc-product',selectedProduct?selectedProduct.name+' ('+selectedProduct.code+')':'—');
+  set('mc-qty',qty+' pallets');
+  set('mc-route','PAB → '+dest+' direct · 80km');
+  set('mc-eta',etaMap[bSpeedVal]);
+  set('mc-cost','$'+cost);
+  set('mc-share',bSharing==='yes'?'Shared truck — your order is confidential':'Full truck — private');
+  document.getElementById('modal_wrap').style.display='block';
+}
+
+function confirmSubmit(){
+  var qty=parseInt(document.getElementById('b-qty').value)||0;
+  var co2=(qty*0.12).toFixed(1);
+  var etaMap={std:'Tomorrow 8:00am',fast:'Today 6pm',flex:'3–5 days'};
+  document.getElementById('modal_wrap').style.display='none';
+  set('s-ttl','Order Sent!');
+  set('s-msg','Your order is now with Operations. SmartRoute NL will pre-sort at PAB — goods come directly to your store.');
+  set('sk1',qty);
+  set('sk2',etaMap[bSpeedVal]);
+  set('sk3',co2+'t');
+  document.getElementById('success_wrap').style.display='block';
+}
+
+// ── HQ ORDER ───────────────────────────────────────────
+var truckCosts={shared:65,full:95,reefer:115};
+function hqTruck(t){
+  hqTruckMode=t;
+  ['shared','full','reefer'].forEach(function(x){
+    var el=document.getElementById('hq-tr-'+x); if(el) el.className='tbtn'+(x===t?' on':'');
+  });
+  var qty=parseInt(document.getElementById('hq-qty').value)||38;
+  var cost=Math.round(qty*(truckCosts[t]||65));
+  var names={shared:'shared LTL',full:'full truck (FTL)',reefer:'refrigerated'};
+  var costEl=document.getElementById('hq-truck-cost');
+  if(costEl) costEl.textContent='$'+cost.toLocaleString()+' ('+names[t]+')';
+  hqPreview();
+}
+function hqWx(w){
+  hqWxMode=w;
+  ['auto','manual'].forEach(function(x){
+    var el=document.getElementById('hq-wx-'+x); if(el) el.className='tbtn'+(x===w?' on':'');
+  });
+}
+function hqUpdateLinked(){
+  var stores=[
+    {id:'link-cb204',pallets:14},{id:'link-cb211',pallets:9},
+    {id:'link-st88',pallets:15},{id:'link-gf67',pallets:18}
+  ];
+  var count=0,total=0;
+  stores.forEach(function(s){
+    var el=document.getElementById(s.id);
+    if(el&&el.checked){count++;total+=s.pallets;}
+  });
+  var sumEl=document.getElementById('hq-linked-summary');
+  var txtEl=document.getElementById('hq-linked-text');
+  if(sumEl){
+    sumEl.style.display=count>0?'block':'none';
+    if(txtEl) txtEl.textContent=count+' store'+(count!==1?'s':'')+' linked · '+total+' pallets total';
+  }
+  var qtyEl=document.getElementById('hq-qty');
+  if(qtyEl&&count>0) qtyEl.value=total;
+  hqPreview();
+}
+function hqPreview(){
+  var destEl=document.getElementById('hq-dest');
+  var qtyEl=document.getElementById('hq-qty');
+  var dest=destEl?destEl.options[destEl.selectedIndex].text.split('(')[0].trim():'Corner Brook';
+  var qty=qtyEl?parseInt(qtyEl.value)||0:0;
+  var destKey=destEl?destEl.value:'cb';
+  var distMap={cb:80,st:60,dl:110,gf:250,multi:80};
+  var dist=distMap[destKey]||80;
+  var cost=Math.round(qty*(truckCosts[hqTruckMode]||65));
+  var co2=(qty*0.12).toFixed(1);
+  var stormDest=destKey==='dl';
+  set('hqpr-dest',dest+(stormDest?' ⚠ Storm':''));
+  set('hqpr-qty',qty+' pallets');
+  set('hqpr-route',stormDest?'⚠ Consider reroute':'PAB direct → '+dest+' · '+dist+'km');
+  set('hqpr-cost','$'+cost.toLocaleString());
+  set('hqpr-co2',co2+'t avoided');
+  set('hqpr-total','$'+cost.toLocaleString()+' + '+co2+'t CO2');
+  // update truck cost display too
+  var costEl=document.getElementById('hq-truck-cost');
+  var names={shared:'shared LTL',full:'full truck (FTL)',reefer:'refrigerated'};
+  if(costEl) costEl.textContent='$'+cost.toLocaleString()+' ('+(names[hqTruckMode]||'shared LTL')+')';
+}
+
+function hqOrder(){
+  var qty=parseInt(document.getElementById('hq-qty').value)||0;
+  if(!qty){alert('Please enter a quantity.');return;}
+  var destEl=document.getElementById('hq-dest');
+  var dest=destEl?destEl.options[destEl.selectedIndex].text.split('(')[0].trim():'Corner Brook';
+  var co2=(qty*0.12).toFixed(1);
+  var cost=Math.round(qty*(truckCosts[hqTruckMode]||65));
+  set('s-ttl','Order Confirmed!');
+  set('s-msg','Order confirmed. PAB sort plan generated. Truck dispatched directly to '+dest+' — St. John\'s sort bypassed. All stores notified.');
+  set('sk1',qty);
+  set('sk2','PAB direct');
+  set('sk3',co2+'t');
+  document.getElementById('success_wrap').style.display='block';
+}
+function hqBook(id){
+  set('s-ttl','Truck #'+id+' Booked!');
+  set('s-msg','Truck '+id+' confirmed. Goods will be sorted at PAB on arrival. Direct dispatch to Western NL Dominion stores.');
+  set('sk1','Booked');
+  set('sk2','PAB sort');
+  set('sk3','On time');
+  document.getElementById('success_wrap').style.display='block';
+}
+
+// ── STORE ORDERS ───────────────────────────────────────
+function selectOrder(el,store,cat,qty,truck){
+  document.querySelectorAll('.order-inbox-item').forEach(function(x){x.classList.remove('selected');});
+  el.classList.add('selected');
+  set('sop-store',store);
+  set('sop-cat',cat);
+  set('sop-qty',qty);
+  set('sop-truck',truck);
+  document.getElementById('sop-empty').style.display='none';
+  document.getElementById('sop-detail').style.display='block';
+}
+
+// ── MAP ────────────────────────────────────────────────
+function mTip(e,title,l1,l2,l3,lc){
+  var tip=document.getElementById('maptip'); if(!tip) return;
+  tip.style.display='block';
+  set('mt-title',title);
+  set('mt-la',l1);set('mt-va','');
+  set('mt-lb',l2);set('mt-vb','');
+  set('mt-lc',l3);set('mt-vc',lc);
+}
+function mHide(){var tip=document.getElementById('maptip');if(tip)tip.style.display='none';}
+function togHQ(id){var el=document.getElementById(id);if(!el)return;el.style.display=el.style.display==='none'?'block':'none';}
+
+// ── MODAL / SUCCESS ────────────────────────────────────
+function closeModal(){document.getElementById('modal_wrap').style.display='none';}
+function closeSuccess(){
+  document.getElementById('success_wrap').style.display='none';
+  if(curScreen==='branch') bPage('demand');
+  else hPage('overview');
+}
+function closeSuccessTrack(){
+  document.getElementById('success_wrap').style.display='none';
+  bPage('track');
+}
+
+// ── CUSTOMER SERVICE ───────────────────────────────────
+var csOpen=false;
+var csReplies=[
+  "I'll look into that for you right away.",
+  "Your order should be on the next available truck from PAB. Can you share your order number?",
+  "Weather in Deer Lake is affecting some routes today — your order may be held at PAB until Tuesday.",
+  "Shared truck orders are fully confidential. Other stores only see available space, not your details.",
+  "For urgent orders, please select 'Express' delivery and we'll prioritise your slot.",
+  "I'm connecting you with a logistics coordinator for further assistance."
+];
+var csReplyIdx=0;
+function toggleCS(){
+  csOpen=!csOpen;
+  document.getElementById('cs-panel').className='cs-panel'+(csOpen?' open':'');
+}
+function csSend(){
+  var inp=document.getElementById('cs-inp');
+  var msgs=document.getElementById('cs-msgs');
+  if(!inp||!msgs||!inp.value.trim()) return;
+  msgs.innerHTML+='<div class="cs-msg user">'+inp.value+'</div>';
+  inp.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(function(){
+    var reply=csReplies[csReplyIdx%csReplies.length];
+    csReplyIdx++;
+    msgs.innerHTML+='<div class="cs-msg agent">'+reply+'</div>';
+    msgs.scrollTop=msgs.scrollHeight;
+  },900);
+}
+
+// ── INIT ───────────────────────────────────────────────
+bPreview();
+hqPreview();
+</script>
+</body>
+</html>
